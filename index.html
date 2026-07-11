@@ -7,6 +7,7 @@
     
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     
     <style>
         :root {
@@ -304,9 +305,24 @@
             }
         }
 
-        function saveData() {
-            localStorage.setItem('agencyWorkspaceData', JSON.stringify(tasks));
-        }
+        //function saveData() {
+            //localStorage.setItem('agencyWorkspaceData', JSON.stringify(tasks));
+        //}
+const supabase = supabase.createClient('https://yvmybmhjqaqpwcctbddn.supabase.co', 'sb_publishable_jqs8gB1JVIE-YNy7_3UJkw_G-9JW9Fo');
+
+async function loadData() {
+    console.log("กำลังดึงข้อมูล..."); // เอาไว้เช็คใน Console ว่ามันทำงานไหม
+    const { data, error } = await supabase.from('tasks').select('*');
+    
+    if (error) {
+        console.error("เกิดข้อผิดพลาดในการดึงข้อมูล:", error.message);
+        return;
+    }
+    
+    tasks = data;
+    console.log("ดึงข้อมูลสำเร็จ:", tasks);
+    renderAll();
+}
 
         let currentDateState = new Date();
         let currentMonth = currentDateState.getMonth(); 
