@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
+    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Functional Agency Workspace</title>
@@ -286,12 +287,22 @@
     <script>
         let tasks = [];
 
-        function loadData() {
-            const savedTasks = localStorage.getItem('agencyWorkspaceData');
-            if (savedTasks) {
-                tasks = JSON.parse(savedTasks);
-            } else {
-                tasks = [{ 
+        const supabase = supabase.createClient('https://yvmybmhjqaqpwcctbddn.supabase.co', 'sb_publishable_jqs8gB1JVIE-YNy7_3UJkw_G-9JW9Fo');
+async function loadData() {
+    // 1. ดึงข้อมูลจาก Supabase แทนการใช้ localStorage
+    const { data, error } = await supabase.from('tasks').select('*');
+    
+    if (error) {
+        console.error('Error loading data:', error.message);
+        return;
+    }
+    
+    // 2. ถ้าดึงมาได้ ให้เอามาเก็บในตัวแปร tasks
+    tasks = data || [];
+    
+    // 3. สั่งวาดหน้าจอใหม่
+    renderAll();
+}
                     id: 't1', 
                     title: 'ถ่ายทำวิดีโอโปรโมท', 
                     date: '2026-07-15', 
@@ -305,9 +316,7 @@
             }
         }
 
-        //function saveData() {
-            //localStorage.setItem('agencyWorkspaceData', JSON.stringify(tasks));
-        //}
+    
 const supabase = supabase.createClient('https://yvmybmhjqaqpwcctbddn.supabase.co', 'sb_publishable_jqs8gB1JVIE-YNy7_3UJkw_G-9JW9Fo');
 
 async function loadData() {
